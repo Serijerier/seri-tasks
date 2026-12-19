@@ -1,1 +1,35 @@
-
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes séries - Tâches</title>
+<style>
+body{font-family:sans-serif;background:#f2f2f2;padding:20px}
+h1{text-align:center}
+.box{background:white;padding:15px;border-radius:10px;max-width:500px;margin:auto}
+input{width:70%;padding:10px}
+button{padding:10px;background:black;color:white;border:none;border-radius:5px}
+li{padding:8px;border-bottom:1px solid #eee;list-style:none}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>📺 Mes séries - Tâches</h1>
+<input id="t" placeholder="Ajouter une tâche...">
+<button onclick="add()">Ajouter</button>
+<ul id="list"></ul>
+</div>
+<script>
+function add(){
+let v=document.getElementById('t').value;
+if(!v) return;
+let li=document.createElement('li');
+li.textContent=v;
+li.onclick=()=>li.style.textDecoration='line-through';
+document.getElementById('list').appendChild(li);
+document.getElementById('t').value='';
+}
+</script>
+</body>
+</html>
