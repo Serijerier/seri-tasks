@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,9 +9,11 @@
 body{font-family:sans-serif;background:#f2f2f2;padding:20px}
 h1{text-align:center}
 .box{background:white;padding:15px;border-radius:10px;max-width:500px;margin:auto}
-input{width:70%;padding:10px}
+input{width:65%;padding:10px}
 button{padding:10px;background:black;color:white;border:none;border-radius:5px}
-li{padding:8px;border-bottom:1px solid #eee;list-style:none}
+li{padding:8px;border-bottom:1px solid #eee;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.done{text-decoration:line-through;color:gray}
+.del{background:red;padding:5px 10px}
 </style>
 </head>
 <body>
@@ -21,15 +24,34 @@ li{padding:8px;border-bottom:1px solid #eee;list-style:none}
 <ul id="list"></ul>
 </div>
 <script>
+let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+function save(){ localStorage.setItem('tasks', JSON.stringify(tasks)); }
+function render(){
+let ul=document.getElementById('list');
+ul.innerHTML='';
+tasks.forEach((task,i)=>{
+let li=document.createElement('li');
+let span=document.createElement('span');
+span.textContent=task.text;
+if(task.done) span.className='done';
+span.onclick=()=>{ tasks[i].done=!tasks[i].done; save(); render(); };
+let b=document.createElement('button');
+b.textContent='❌';
+b.className='del';
+b.onclick=()=>{ tasks.splice(i,1); save(); render(); };
+li.appendChild(span);
+li.appendChild(b);
+ul.appendChild(li);
+});
+}
 function add(){
 let v=document.getElementById('t').value;
 if(!v) return;
-let li=document.createElement('li');
-li.textContent=v;
-li.onclick=()=>li.style.textDecoration='line-through';
-document.getElementById('list').appendChild(li);
+tasks.push({text:v,done:false});
+save(); render();
 document.getElementById('t').value='';
 }
+render();
 </script>
 </body>
 </html>
